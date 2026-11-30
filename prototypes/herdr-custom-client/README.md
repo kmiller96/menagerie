@@ -1,35 +1,31 @@
-# React + TypeScript + Vite
+# Herdr agent viewer prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A throwaway local browser client for [herdr-core](https://herdr.dev/core/). List agents, start a new session, and interact with it in a [wterm](https://wterm.dev/) terminal. The browser never connects directly to a PTY; Core handles launching, output, and input.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install [herdr-core](https://herdr.dev/core/) and make sure `hc` is on `PATH`. To start an agent from the app, install OpenCode, Claude Code, or Codex so Core can find its command (`opencode`, `claude`, or `codex`).
+2. Run `pnpm install` and `pnpm dev`. The bridge runs only in the local dev server, not in the static build.
+3. Open the local URL Vite prints. Choose **New session** and keep **Shell** selected to open your default shell in wterm, or choose an agent shortcut. Click inside the terminal to type or paste and press Enter.
 
-## React Compiler
+To end a session, select it and choose **Delete session**. This stops the running program and removes its terminal history from Core. It does not delete project files.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+If `hc` is not on `PATH`, run `HC_BIN=/path/to/herdr-core pnpm dev`. For a non-default Core socket, pass `HC_SOCKET` when starting Vite.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+Set a working directory when creating a session to start it in a particular project. If left blank, it starts where you ran Vite.
 
-## Expanding the Oxlint configuration
+Core discovers existing agents from the status they report via OSC 7501. Sessions started from the app appear even before they report status. Terminal connections are local-only. The selected session is resized to fit the browser pane, which can also change its size in another attached client.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+No agents to try? Start a short-lived demo that reports status and emits one line per second:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+hc run --bg --no-parent --name demo-agent -- sh -c '
+  printf "\033]7501;state=working:app=demo-agent\033\\"
+  i=1
+  while [ "$i" -le 60 ]; do
+    printf "Demo line %s\n" "$i"
+    i=$((i + 1))
+    sleep 1
+  done
+'
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

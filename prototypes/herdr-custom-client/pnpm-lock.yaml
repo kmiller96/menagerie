@@ -8,12 +8,21 @@ importers:
 
   .:
     dependencies:
+      '@wterm/dom':
+        specifier: ^0.6.1
+        version: 0.6.1
+      '@wterm/react':
+        specifier: ^0.6.1
+        version: 0.6.1(@wterm/dom@0.6.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      ws:
+        specifier: ^8.23.1
+        version: 8.23.1
     devDependencies:
       '@babel/core':
         specifier: ^7.29.13
@@ -33,6 +42,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
+      '@types/ws':
+        specifier: ^8.18.2
+        version: 8.18.2
       '@vitejs/plugin-react':
         specifier: ^6.3.0
         version: 6.3.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.16)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.0(@types/node@26.6.11))
@@ -403,6 +415,9 @@ packages:
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
+  '@types/ws@8.18.2':
+    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
     engines: {node: '>=16.20.0'}
@@ -538,6 +553,19 @@ packages:
         optional: true
       oxc-transform-react:
         optional: true
+
+  '@wterm/core@0.6.1':
+    resolution: {integrity: sha512-eMA3w6mmkl1s37CdQ66Hw8Q86wbBtsOsnh+gfSD5nPkUZxegXL/5ewRZIjyyyE3BPnBsxCbPZfTVZSxEd7HxDw==}
+
+  '@wterm/dom@0.6.1':
+    resolution: {integrity: sha512-NjBEilwXt+UxdFmSRpbxTvtDZu7nhMiUWS03pOlB0c/TutPVzsos/eDEYpizmsgJ7pqR9DLDkduvLjPZL1lijA==}
+
+  '@wterm/react@0.6.1':
+    resolution: {integrity: sha512-ucydKl7gR+L23VuvHpcLZvRQzDizV+w2ugUYuhYwppZAe89iSBhfNc6BDS3UEuslmAeN4h0y3bJP252KnkmUEw==}
+    peerDependencies:
+      '@wterm/dom': 0.6.1
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
 
   artichokie@0.4.5:
     resolution: {integrity: sha512-ma9643oYgSgA6CeDvKIU0zxL1eKOkbgH8/v83xFpFYB2VOPFoEmmg1iC+ooHFjLIJ3qdtfwPbEKpIW3/YxPovg==}
@@ -821,6 +849,18 @@ packages:
       yaml:
         optional: true
 
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
 
@@ -1098,6 +1138,10 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
+  '@types/ws@8.18.2':
+    dependencies:
+      '@types/node': 26.6.11
+
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
 
@@ -1165,6 +1209,18 @@ snapshots:
     optionalDependencies:
       '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.16)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11))
       babel-plugin-react-compiler: 1.0.0
+
+  '@wterm/core@0.6.1': {}
+
+  '@wterm/dom@0.6.1':
+    dependencies:
+      '@wterm/core': 0.6.1
+
+  '@wterm/react@0.6.1(@wterm/dom@0.6.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@wterm/dom': 0.6.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   artichokie@0.4.5: {}
 
@@ -1389,5 +1445,7 @@ snapshots:
       '@types/node': 26.6.11
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
+
+  ws@8.23.1: {}
 
   yallist@3.1.1: {}
