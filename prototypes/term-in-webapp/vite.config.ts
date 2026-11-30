@@ -4,6 +4,17 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    strictPort: true,
+    proxy: {
+      '/terminal': {
+        target: 'ws://127.0.0.1:3001',
+        ws: true,
+      },
+    },
+  },
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
