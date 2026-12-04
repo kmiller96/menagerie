@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "appId": null,
+  "appDisplayName": "Ordering System",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "Default-e6f0b2e6-4d17-4575-b500-1fff07244e05",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {}
+}
