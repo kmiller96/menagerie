@@ -1,5 +1,7 @@
 # Power Apps Code App
 
+Roughly following this tutorial: https://www.youtube.com/watch?v=vI7csoOe7-4
+
 ## Quickstart
 
 ```bash
