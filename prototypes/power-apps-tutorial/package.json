@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "push": "pa app push",
+    "deploy": "pnpm build && pnpm push",
     "lint": "oxlint",
     "preview": "vite preview"
   },
